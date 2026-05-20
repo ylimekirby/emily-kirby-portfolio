@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+@source not "../media";
+
+@theme {
+  --font-sans: "Helvetica Neue", "Neue Haas Grotesk", "SF Pro Text", "SF Pro Display", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-display: "Helvetica Neue", "Neue Haas Grotesk", sans-serif;
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: auto;
+  }
+
+  html::-webkit-scrollbar {
+    width: 0;
+    display: none;
+  }
+
+  body {
+    @apply bg-[#f0f2f1] text-black antialiased;
+    font-family: var(--font-sans);
+    cursor: none;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  a, button, [role="button"], input, textarea, select {
+    cursor: none !important;
+  }
+
+  .ff-serif {
+    font-family: var(--font-serif);
+  }
+
+  .ff-display {
+    font-family: var(--font-display);
+  }
+
+  /* Black dividers with 15px padding (margin from screen edges) */
+  .divider-line {
+    @apply h-[1px] bg-black mx-[15px] w-[calc(100%-30px)];
+  }
+
+  .section-divider {
+    @apply border-t border-black w-full;
+  }
+}
+
+@layer components {
+  .pill-btn {
+    @apply px-6 py-2 border border-black rounded-full text-[10px] tracking-widest uppercase font-medium transition-all duration-300 hover:opacity-50;
+  }
+
+  .pill-btn.active {
+    @apply opacity-100;
+  }
+
+  .glass-morph {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-black/20;
+}
+
+/* Cursor Follower Styles */
+.cursor-follower {
+  @apply fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference;
+}
+
+.ease-out-expo {
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
