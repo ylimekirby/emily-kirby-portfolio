@@ -23,7 +23,7 @@ export default function CVPdfViewer() {
   return (
     <div ref={containerRef} className="w-full">
       <Document
-        file="/media/CV_2026.pdf"
+        file="/media/CV_EmilyKirby.pdf"
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
       >
         {Array.from({ length: numPages }, (_, i) => (

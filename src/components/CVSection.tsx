@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Download, Play } from 'lucide-react';
 import CVPdfViewer from './CVPdfViewer';
 
-const CV_PDF_URL = '/media/CV_2026.pdf';
+const CV_PDF_URL = '/media/CV_EmilyKirby.pdf';
 
 export default function CVSection() {
   const [isOpen, setIsOpen] = useState(false);

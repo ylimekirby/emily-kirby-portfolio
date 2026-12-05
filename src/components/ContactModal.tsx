@@ -122,7 +122,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                         View CV
                       </button>
                       <a 
-                        href="/emily-kirby-cv.pdf" 
+                        href="/media/CV_EmilyKirby.pdf" 
                         download
                         className="px-6 md:px-10 py-3 md:py-4 bg-black text-white text-[10px] uppercase tracking-[0.3em] font-bold hover:opacity-90 transition-all flex items-center gap-2 md:gap-3"
                       >

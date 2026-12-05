@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { X, Download, Play } from 'lucide-react';
 import CVPdfViewer from './CVPdfViewer';
 
-const CV_PDF_URL = '/media/CV_2026.pdf';
+const CV_PDF_URL = '/media/CV_EmilyKirby.pdf';
 
 interface CVModalProps {
   isOpen: boolean;
