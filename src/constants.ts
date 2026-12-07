@@ -43,6 +43,7 @@ export interface Project {
     count: string;
     label: string;
     subLabel: string;
+    hasOwnWreath?: boolean; // true if the festival logo already includes laurels, so the site's wreath is hidden
   }[];
   status?: string;
   links?: string[];
@@ -132,8 +133,16 @@ export const PROJECTS: Project[] = [
       { role: 'Grandma Jules', name: 'Niamh Doyle' },
       { role: 'Mother', name: 'Tamar Lang' }
     ],
-    awardCount: 0,
-    awardDetails: [],
+    awardCount: 1,
+    awardDetails: [
+      {
+        icon: '/media/logos/logo_cannes.png',
+        count: 'x1',
+        label: 'Cannes Indie Shorts Awards',
+        subLabel: 'Award Winner 2026',
+        hasOwnWreath: true
+      }
+    ],
     status: "Unreleased",
     productionCompany: "LFS",
     location: "London",

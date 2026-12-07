@@ -1200,7 +1200,8 @@ export default function ProjectDetail({ onContactClick }: ProjectDetailProps) {
                     <div key={i} className="flex flex-col items-center text-center space-y-4 group max-w-[350px]">
                       {/* Laurel Wreath Frame with Logo */}
                       <div className="relative w-64 md:w-80 aspect-[1475/802] flex items-center justify-center">
-                        {/* SVG Wreath in Background */}
+                        {/* SVG Wreath in Background (skipped when the logo has its own laurels) */}
+                        {!award.hasOwnWreath && (
                         <svg
                           viewBox="0 0 1475.4 801.7"
                           className="absolute inset-0 w-full h-full fill-black opacity-100 z-0"
@@ -1255,11 +1256,12 @@ export default function ProjectDetail({ onContactClick }: ProjectDetailProps) {
                           <path d="m1199.5 596.01s-13.293 25.664-8.8773 55.408c6.2559 42.144 28.777 48.458 28.777 48.458s12.827-19.155 11.523-58.022c-1.3925-41.516-31.423-45.845-31.423-45.845z" />
                           <path d="m1151.5 638.94s-13.303 25.984-10.392 55.914c3.7305 38.356 24.736 47.953 24.736 47.953s13.232-21.412 13.796-53.728c0.8605-49.346-28.14-50.138-28.14-50.138z" />
                         </svg>
+                        )}
 
                         {/* Festival Logo Perfectly Centered Inside */}
                         <div className="absolute inset-0 flex items-center justify-center z-10 p-4">
-                          <div className="w-[45%] md:w-[40%] flex items-center justify-center">
-                            {award.icon.startsWith('http') ? (
+                          <div className={`${award.hasOwnWreath ? 'w-full' : 'w-[45%] md:w-[40%]'} flex items-center justify-center`}>
+                            {award.icon.startsWith('http') || award.icon.startsWith('/') ? (
                               <img 
                                 src={award.icon} 
                                 alt={award.label} 
