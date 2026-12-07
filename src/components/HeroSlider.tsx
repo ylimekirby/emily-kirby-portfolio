@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useNavigate, Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
 import VideoBackground from './VideoBackground';
@@ -16,18 +16,10 @@ export default function HeroSlider() {
   ].filter((p): p is typeof PROJECTS[0] => p !== undefined);
 
   const [activeSection, setActiveSection] = useState(0);
-  // The slide we just left stays visible underneath while the new one fades in on top
-  const [previousSection, setPreviousSection] = useState<number | null>(null);
-  const slideCount = landingProjects.length;
-  const nextSection = (activeSection + 1) % slideCount;
 
-  const goTo = (index: number) => {
-    if (index === activeSection) return;
-    setPreviousSection(activeSection);
-    setActiveSection(index);
+  const nextSlide = () => {
+    setActiveSection((prev) => (prev + 1) % landingProjects.length);
   };
-
-  const nextSlide = () => goTo(nextSection);
 
   // Auto-advance every SLIDE_DURATION_MS
   useEffect(() => {
@@ -35,9 +27,14 @@ export default function HeroSlider() {
     return () => clearTimeout(id);
   }, [activeSection]);
 
-  const handleSlideChange = (index: number) => goTo(index);
+  const handleSlideChange = (index: number) => {
+    setActiveSection(index);
+  };
 
   const currentProject = landingProjects[activeSection];
+
+  // Landing page uses landingVideo if available (Showreel project has a separate hero clip)
+  const videoSrc = currentProject.landingVideo ?? currentProject.trailer ?? currentProject.video;
 
   const handleVideoClick = () => {
     navigate(`/player/${currentProject.slug}`, { state: { project: currentProject } });
@@ -45,52 +42,29 @@ export default function HeroSlider() {
 
   return (
     <section className="relative h-screen h-[100svh] w-screen top-0 left-0 overflow-hidden bg-black">
-      {/*
-        Crossfade without black gaps:
-        - the next slide's video is loaded and playing (invisible) before it's needed
-        - the previous slide stays fully visible underneath while the new one fades in on top
-        - each slide's still image sits behind its video, so a video that's still loading never shows black
-      */}
-      {landingProjects.map((project, index) => {
-        const isActive = index === activeSection;
-        const isPrevious = index === previousSection;
-        const isNext = index === nextSection;
-        if (!isActive && !isPrevious && !isNext) return null;
-
-        // Landing page uses landingVideo if available (Showreel project has a separate hero clip)
-        const videoSrc = project.landingVideo ?? project.trailer ?? project.video;
-
-        return (
-          <div
-            key={project.id}
-            className="absolute inset-0 cursor-pointer transition-opacity duration-1000 ease-in-out"
-            style={{
-              opacity: isActive || isPrevious ? 1 : 0,
-              zIndex: isActive ? 2 : isPrevious ? 1 : 0,
-              pointerEvents: isActive ? 'auto' : 'none',
-            }}
-            data-cursor="play"
-            onClick={handleVideoClick}
-          >
-            <img
-              src={project.image}
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover opacity-90"
-              referrerPolicy="no-referrer"
-            />
-            <VideoBackground
-              src={videoSrc}
-              poster={project.image}
-              className="absolute inset-0 w-full h-full object-cover opacity-90"
-              startTime={3}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/5" />
-          </div>
-        );
-      })}
+      <AnimatePresence mode="popLayout">
+        <motion.div
+          key={activeSection}
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          className="absolute inset-0 cursor-pointer"
+          data-cursor="play"
+          onClick={handleVideoClick}
+        >
+          <VideoBackground
+            src={videoSrc}
+            poster={currentProject.image}
+            className="absolute inset-0 w-full h-full object-cover opacity-90"
+            startTime={3}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/5" />
+        </motion.div>
+      </AnimatePresence>
 
       {/* Pagination */}
-      <div className="absolute bottom-12 left-0 w-full px-6 md:px-12 z-10">
+      <div className="absolute bottom-12 left-0 w-full px-6 md:px-12">
         <div className="max-w-[1800px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {landingProjects.map((project, index) => (
             <div key={project.id} className="group relative text-left">
