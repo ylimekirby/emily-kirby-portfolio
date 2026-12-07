@@ -81,7 +81,7 @@ export default function HeroSlider() {
             <VideoBackground
               src={videoSrc}
               poster={project.image}
-              className="absolute inset-0 w-full h-full object-cover opacity-90"
+              className="absolute inset-0 w-full h-full object-cover"
               startTime={3}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/5" />
